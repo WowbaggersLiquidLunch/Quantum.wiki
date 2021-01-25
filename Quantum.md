@@ -14,7 +14,7 @@ A quantum mechanical system can be created directly, via one of `Quantum`'s init
 var quantumText = Quantum(initialState: "wave–particle duality")
 ```
 
-Or, it can be create by applying the `@Quantum` property wrapper to the declaration of a variable of a `Hashable`-conforming type.
+Or, it can be create by annotating `@Quantum` to the declaration of a variable of a `Hashable`-conforming type.
 
 ``` swift
 @Quantum
@@ -248,6 +248,8 @@ Creates a new quantum mechanical system from the superposition of this system on
 ``` swift
 @inlinable public func superposed(on state: State) -> Self
 ```
+
+> 
 
 #### Parameters
 
