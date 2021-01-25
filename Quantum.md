@@ -10,20 +10,20 @@ At any point in time, a system is in a state. It takes an event to move a system
 
 A quantum mechanical system can be created directly, via one of `Quantum`'s initialisers.
 
-``` 
+``` swift
 var quantumText = Quantum(initialState: "wave–particle duality")
 ```
 
 Or, it can be create by applying the `@Quantum` property wrapper to the declaration of a variable of a `Hashable`-conforming type.
 
-``` 
+``` swift
 @Quantum
 var schrödingersNumber = 0
 ```
 
 A `Quantum` instance's present state can be observed via its `measurement` computed property, and a `@Quantum`-wrapped variable can be observed reading it directly or via any getter.
 
-``` 
+``` swift
 print(quantumText.measurement)
 //	Prints "wave–particle duality", the only possible state at this point in time.
 
@@ -35,7 +35,7 @@ print(schrödingersNumber)
 
 Under the surface, a `Quantum` instance is represented by a rooted tree of events, where the root is the initial observed event (the initialisation of the instance<!--TODO: <#Add exception for entangled initilisation#>-->). The tree starts with a chain of observed events that ends at the final observed event, which branches into trees of unobserved events. The final observed event of a `Quantum` instance can be accessed directly, and all other events can be accessed via it:
 
-``` 
+``` swift
 let finalObservedTextEvent = quantumText.finalObservedEvent
 let initialObservedTextEvent = initialObservedTextEvent.initialObservedEvent
 
@@ -51,7 +51,7 @@ One event-chain may contain another event-chain, because a system's states may r
 
 When a quantum mechanical system moves from all its possible but unobserved states to a (new) possible state *A*, it's said that the system is superposed on *A*. When such a superposition happens, all unobserved events not already resulting in *A* in the event-tree, along the final observed event, branch off with new and distinct events moving the system to *A*. A `Quantum` instance can move to a new possible state via the `superpose(on:)` method, and `@Quantum`-wrapped variables can be moved through any setter or assignment:
 
-``` 
+``` swift
 quantumText.superpose(on: "uncertainty principle")
 //	At this point in time, quantumText.measurement has
 //	    50% probability for "wave–particle duality",
@@ -75,7 +75,7 @@ schrödingersNumber = 2
 
 Additionally, a quantum mechanical system can be moved from one particular possible but unobserved state *B* to a different state *C*. With such a movement, only *B*, instead of the entire system, is superposed on *C*. Because there are many possible event-chains that lead to *B*, all unobserved events moving the system to *B* must branch off with new and distinct events moving the system to *C*. This kind of state-specific superposition is possible through `superpose(_:on:)`:
 
-``` 
+``` swift
 quantumText.superpose("uncertainty principle", on: "potential barrier")
 //	At this point in time, quantumText.measurement has
 //	    25.0% probability for "wave–particle duality",
@@ -95,7 +95,7 @@ $schrödingersNumber.superpose(2, on: 3)
 
 Although a quantum mechanical system's present state is unknown until observed, the probability distribution for the outcome of measuring the system at its present state is known. This information is accessible through the `outcomeProbabilities` computed property:
 
-``` 
+``` swift
 print(quantumText.outcomeProbabilities)
 //	Prints '["wave–particle duality": 0.25, "uncertainty principle": 0.125, "optical comb": 0.25, "potential barrier": 0.125]'.
 print($schrödingersNumber.outcomeProbabilities)
@@ -104,7 +104,7 @@ print($schrödingersNumber.outcomeProbabilities)
 
 Once a quantum mechanical system is observed, and before it's moved again, the present state's probability distribution is the observed state at 100% probability:
 
-``` 
+``` swift
 print(quantumText.measurement)
 //	Prints "optical comb", one of the possible states.
 print(quantumText.outcomeProbabilities)
