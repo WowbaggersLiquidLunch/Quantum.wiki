@@ -51,6 +51,8 @@ var initialObservedEvent: Self
 
 When there is only one observed event, `initialObservedEvent === initialObservedEvent`.
 
+> 
+
 ### `immediatelyPrecedingObservedEvent`
 
 The observed event that this event follows right after.
@@ -80,6 +82,8 @@ var finalObservedEvent: Self
 ```
 
 When there is only one observed event, `initialObservedEvent === initialObservedEvent`.
+
+> 
 
 ### `immediatelyPrecedingUnobservedEvent`
 
@@ -125,6 +129,8 @@ A `Boolean` value indicating whether the event is observed to have started the s
 var isInitialObservedEvent: Bool
 ```
 
+> 
+
 ### `isFinalObservedEvent`
 
 A `Boolean` value indicating whether the event is the final observed event.
@@ -132,6 +138,8 @@ A `Boolean` value indicating whether the event is the final observed event.
 ``` swift
 var isFinalObservedEvent: Bool
 ```
+
+> 
 
 ### `isFinalUnobservedEvent`
 
@@ -159,6 +167,8 @@ var precedingObservedEvents: [Self]
 
 An empty array is returned for the initial observed event and all unobserved events except fo those following right after the final observed event.
 
+> 
+
 ### `succeedingObservedEvents`
 
 The chain of observed events from the immediately succeeding observed events through the final observed event.
@@ -168,6 +178,8 @@ var succeedingObservedEvents: [Self]
 ```
 
 An empty array is returned for the final observed event and all unobserved events.
+
+> 
 
 ### `precedingUnobservedEvents`
 
@@ -179,6 +191,8 @@ var precedingUnobservedEvents: [Self]
 
 An empty array is returned for all observed events and unobserved events that follow right after the final observed event.
 
+> 
+
 ### `succeedingUnobservedEvents`
 
 All unobserved events that require this event to be observed if any of them is to be observed.
@@ -189,6 +203,8 @@ var succeedingUnobservedEvents: [Self]
 
 An empty array is returned for all final unobserved events.
 
+> 
+
 ### `allUnobservedEvents`
 
 All unobserved events.
@@ -196,6 +212,8 @@ All unobserved events.
 ``` swift
 var allUnobservedEvents: [Self]
 ```
+
+> 
 
 ### `allBranchableEvents`
 
@@ -205,6 +223,8 @@ The final event and all unobserved events.
 var allBranchableEvents: [Self]
 ```
 
+> 
+
 ### `equiStatalObservedEvents`
 
 All observed events that move the system to the same state as this event does.
@@ -212,6 +232,8 @@ All observed events that move the system to the same state as this event does.
 ``` swift
 var equiStatalObservedEvents: [Self]
 ```
+
+> 
 
 ### `equiStatalBranchableEvents`
 
@@ -221,6 +243,8 @@ All branchable events that move the system to the same state as this event does.
 var equiStatalBranchableEvents: [Self]
 ```
 
+> 
+
 ### `equiStatalUnobservedEvents`
 
 All unobserved events that move the system to the same state as this event does.
@@ -229,13 +253,17 @@ All unobserved events that move the system to the same state as this event does.
 var equiStatalUnobservedEvents: [Self]
 ```
 
+> 
+
 ### `outcomeProbabilities`
 
-The probability distribution for the outcomes of measuring the system at its present state.
+The probability distribution for the outcomes of measuring the system at its present state, if this event is assumed to have happened.
 
 ``` swift
 var outcomeProbabilities: [State: Double]
 ```
+
+> 
 
 ## Methods
 
@@ -246,6 +274,8 @@ Branches off this event (and optionally its equi-statal events) with new and dis
 ``` swift
 public func move(to nextState: State, withEquiStatalBranchableEvents: Bool = false)
 ```
+
+> 
 
 #### Parameters
 
@@ -259,6 +289,8 @@ Branches off all succeeding unobserved events (and optionally this event) with n
 ``` swift
 public func moveSucceedingUnobservedEvents(to nextState: State, withThisEvent: Bool = false)
 ```
+
+> 
 
 #### Parameters
 
@@ -274,3 +306,5 @@ public func observeNextEvent()
 ```
 
 It is possible that none of the events have happened.
+
+> 
