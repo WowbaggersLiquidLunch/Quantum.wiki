@@ -33,14 +33,14 @@ print(schrödingersNumber)
 
 ## Accessing Events
 
-Under the surface, a `Quantum` instance is represented by a rooted tree of events, where the root is the initial observed event (the initialisation of the instance<!--TODO: <#Add exception for entangled initilisation#>-->). The tree starts with a chain of observed events that ends at the final observed event, which branches into trees of unobserved events. The final observed event of a `Quantum` instance can be accessed directly, and all other events can be accessed via it:
+Under the surface, a `Quantum` instance is represented by a rooted tree of events, where the root is the earliest observed event (the initialisation of the instance<!--TODO: <#Add exception for entangled initilisation#>-->). The tree starts with a chain of observed events that ends at the latest observed event, which branches into trees of unobserved events. The latest observed event of a `Quantum` instance can be accessed directly, and all other events can be accessed via it:
 
 ``` swift
-let finalObservedTextEvent = quantumText.finalObservedEvent
-let initialObservedTextEvent = initialObservedTextEvent.initialObservedEvent
+let latestObservedTextEvent = quantumText.latestObservedEvent
+let earliestObservedTextEvent = earliestObservedTextEvent.earliestObservedEvent
 
-let finalObservedNumberEvent = $schrödingersNumber.finalObservedEvent
-let nextUnobservedNumberEvents = finalObservedNumberEvent.immediatelySucceedingUnobservedEvents
+let latestObservedNumberEvent = $schrödingersNumber.latestObservedEvent
+let nextUnobservedNumberEvents = latestObservedNumberEvent.immediatelySucceedingUnobservedEvents
 ```
 
 A system can arrive at a state through many possible chains of events; many events can move the system to the same state. Although, only one chain would have happened on observation, if the system was indeed in the state.
@@ -49,7 +49,7 @@ One event-chain may contain another event-chain, because a system's states may r
 
 ## Moving a Quantum Mechanical System
 
-When a quantum mechanical system moves from all its possible but unobserved states to a (new) possible state *A*, it's said that the system is superposed on *A*. When such a superposition happens, all unobserved events not already resulting in *A* in the event-tree, along the final observed event, branch off with new and distinct events moving the system to *A*. A `Quantum` instance can move to a new possible state via the `superpose(on:)` method, and `@Quantum`-wrapped variables can be moved through any setter or assignment:
+When a quantum mechanical system moves from all its possible but unobserved states to a (new) possible state *A*, it's said that the system is superposed on *A*. When such a superposition happens, all unobserved events not already resulting in *A* in the event-tree, along the latest observed event, branch off with new and distinct events moving the system to *A*. A `Quantum` instance can move to a new possible state via the `superpose(on:)` method, and `@Quantum`-wrapped variables can be moved through any setter or assignment:
 
 ``` swift
 quantumText.superpose(on: "uncertainty principle")
@@ -172,15 +172,15 @@ var projectedValue: Self
 var unsafeMutableSelf: Self
 ```
 
-### `finalObservedEvent`
+### `latestObservedEvent`
 
 The final one in the chain of observed events.
 
 ``` swift
-var finalObservedEvent: Event
+var latestObservedEvent: Event
 ```
 
-This event moved the system to its final observed state.
+This event moved the system to its latest observed state.
 
 ### `outcomeProbabilities`
 
@@ -216,7 +216,7 @@ Superposes the system's all possible states on the given state.
 @inlinable public mutating func superpose(on state: State)
 ```
 
-This superposition works by branching off all unobserved events not already resulting in `state` in the event-tree, along the final observed event, with new and distinct events that move the system to `state`.
+This superposition works by branching off all unobserved events not already resulting in `state` in the event-tree, along the latest observed event, with new and distinct events that move the system to `state`.
 
 > 
 
