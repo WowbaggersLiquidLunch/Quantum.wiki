@@ -166,12 +166,6 @@ var wrappedValue: State
 var projectedValue: Self
 ```
 
-### `unsafeMutableSelf`
-
-``` swift
-var unsafeMutableSelf: Self
-```
-
 ### `latestObservedEvent`
 
 The final one in the chain of observed events.
